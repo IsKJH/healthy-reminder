@@ -10,15 +10,45 @@ enum ReminderType {
   String get title {
     switch (this) {
       case ReminderType.water:
-        return '💧 물 마시기';
+        return '물 마시기';
       case ReminderType.posture:
-        return '🧘 자세 교정';
+        return '자세 교정';
       case ReminderType.eyeRest:
-        return '👀 눈 휴식';
+        return '눈 휴식';
       case ReminderType.stretching:
-        return '🚶 스트레칭';
+        return '스트레칭';
       case ReminderType.breathing:
-        return '🫁 심호흡';
+        return '심호흡';
+    }
+  }
+
+  String get emoji {
+    switch (this) {
+      case ReminderType.water:
+        return '💧';
+      case ReminderType.posture:
+        return '🧘';
+      case ReminderType.eyeRest:
+        return '👀';
+      case ReminderType.stretching:
+        return '🚶';
+      case ReminderType.breathing:
+        return '🫁';
+    }
+  }
+
+  String get defaultInterval {
+    switch (this) {
+      case ReminderType.water:
+        return '1시간마다';
+      case ReminderType.posture:
+        return '30분마다';
+      case ReminderType.eyeRest:
+        return '20분마다';
+      case ReminderType.stretching:
+        return '2시간마다';
+      case ReminderType.breathing:
+        return '3시간마다';
     }
   }
 

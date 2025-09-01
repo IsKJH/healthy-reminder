@@ -1,4 +1,4 @@
-import 'package:healthy_reminder/shared/features/models/gender_type.dart';
+import 'package:healthy_reminder/shared/domain/models/gender_type.dart';
 
 class UserModel {
   final GenderType gender;
@@ -11,13 +11,17 @@ class UserModel {
     return {"gender": gender.type, "nickname": nickname, "age": age};
   }
 
-  factory UserModel.fromPreferences(Map<String, String> prefs) {
-    return UserModel(
-      gender: GenderType.values.firstWhere((e) => e.type == prefs["gender"]),
-      nickname: prefs["nickname"]!,
-      age: int.parse(prefs["age"]!),
-    );
-  }
+  Map<String, dynamic> toJson() => {
+    'nickname': nickname,
+    'age': age,
+    'gender': gender.type,
+  };
+
+  factory UserModel.fromJson(Map<String, dynamic> json) => UserModel(
+    nickname: json['nickname'],
+    age: json['age'],
+    gender: GenderType.values.firstWhere((e) => e.type == json['gender']),
+  );
 
   @override
   String toString() {

@@ -2,23 +2,26 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:healthy_reminder/features/home/screens/home_screen.dart';
-import 'package:healthy_reminder/features/home/screens/router_test_screen.dart';
-import 'package:healthy_reminder/features/home/screens/signup_screen.dart';
-import 'package:healthy_reminder/shared/widgets/main_shell.dart';
+import 'package:healthy_reminder/shared/presentation/widgets/main_shell.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'features/auth/presentation/screens/signup_screen.dart';
+import 'features/home/presentation/screens/home_screen.dart';
+import 'features/home/presentation/screens/router_test_screen.dart';
+import 'features/reminder/presentation/screens/reminder_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
   runApp(const ProviderScope(child: MyApp()));
 }
 
 final GoRouter _router = GoRouter(
   redirect: (context, state) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String? nickname = prefs.getString("nickname");
+    String? userJson = prefs.getString('userProfile');
 
-    if (nickname == null && state.matchedLocation != "/signup") {
+    if (userJson == null && state.matchedLocation != "/signup") {
       return "/signup";
     }
 
@@ -46,6 +49,12 @@ final GoRouter _router = GoRouter(
           path: "/router-test",
           builder: (BuildContext context, GoRouterState state) {
             return const RouterTestScreen();
+          },
+        ),
+        GoRoute(
+          path: "/reminder",
+          builder: (BuildContext context, GoRouterState state) {
+            return const ReminderScreen();
           },
         ),
       ],
